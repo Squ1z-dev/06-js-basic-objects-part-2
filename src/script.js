@@ -8,7 +8,19 @@
  * @returns {Object} Example: const c = createCounter(5); c.increment() -> 6; c.reset() -> 5
  */
 function createCounter(initialValue = 0) {
-  // TODO: Implement function
+  return {
+    value: initialValue,
+    increment() {
+      return ++this.value;
+    },
+    decrement() {
+      return --this.value;
+    },
+    reset() {
+      this.value = initialValue;
+      return this.value;
+    }
+  };
 }
 
 /**
@@ -19,7 +31,10 @@ function createCounter(initialValue = 0) {
  * @returns {Object} Example: ({ firstName: "Taras", lastName: "Shevchenko" }) -> user.getFullName() === "Taras Shevchenko"
  */
 function attachFullNameMethod(user) {
-  // TODO: Implement function
+  user.getFullName = function () {
+    return `${this.firstName} ${this.lastName}`;
+  };
+  return user;
 }
 
 /**
@@ -34,7 +49,19 @@ function attachFullNameMethod(user) {
  * @returns {Object}
  */
 function createBankAccount(owner, initialBalance = 0) {
-  // TODO: Implement function
+  return {
+    owner,
+    balance: initialBalance,
+    deposit(amount) {
+      this.balance += amount;
+      return this.balance;
+    },
+    withdraw(amount) {
+      if (amount > this.balance) return 'Insufficient funds';
+      this.balance -= amount;
+      return this.balance;
+    }
+  };
 }
 
 /**
@@ -44,7 +71,7 @@ function createBankAccount(owner, initialBalance = 0) {
  * @returns {string[]} Example: ({ name: "Kyiv", population: 2950000 }) -> ["name", "population"]
  */
 function getPropertyNames(obj) {
-  // TODO: Implement function
+  return Object.keys(obj);
 }
 
 /**
@@ -53,7 +80,11 @@ function getPropertyNames(obj) {
  * @returns {number} Example: ({ a: 1, b: 2, c: 3 }) -> 3; ({}) -> 0
  */
 function countProperties(obj) {
-  // TODO: Implement function
+  return Object.keys(obj).length;
+}
+
+function isNumericValue(value) {
+  return typeof value === 'number' && !Number.isNaN(value);
 }
 
 /**
@@ -64,7 +95,11 @@ function countProperties(obj) {
  * @returns {number} Example: ({ a: 10, b: "hello", c: 25, d: true }) -> 35
  */
 function sumNumericValues(obj) {
-  // TODO: Implement function
+  let sum = 0;
+  for (const value of Object.values(obj)) {
+    if (isNumericValue(value)) sum += value;
+  }
+  return sum;
 }
 
 /**
@@ -74,7 +109,7 @@ function sumNumericValues(obj) {
  * @returns {string[]} Example: ({ brand: "Apple", year: 2024 }) -> ["brand: Apple", "year: 2024"]
  */
 function formatObjectEntries(obj) {
-  // TODO: Implement function
+  return Object.entries(obj).map(([key, value]) => `${key}: ${value}`);
 }
 
 /**
@@ -85,7 +120,10 @@ function formatObjectEntries(obj) {
  * @returns {string|null} Example: ({ ua: 380, pl: 48, de: 49 }, 48) -> "pl"
  */
 function findKeyByValue(obj, targetValue) {
-  // TODO: Implement function
+  for (const [key, value] of Object.entries(obj)) {
+    if (value === targetValue) return key;
+  }
+  return null;
 }
 
 /**
@@ -97,7 +135,12 @@ function findKeyByValue(obj, targetValue) {
  * @returns {Object} Example: ({ width: 100, height: 200, title: "Menu" }, 2) -> { width: 200, height: 400, title: "Menu" }
  */
 function multiplyNumericProperties(obj, multiplier) {
-  // TODO: Implement function
+  for (const key in obj) {
+    if (Object.hasOwn(obj, key) && isNumericValue(obj[key])) {
+      obj[key] *= multiplier;
+    }
+  }
+  return obj;
 }
 
 /**
@@ -107,7 +150,8 @@ function multiplyNumericProperties(obj, multiplier) {
  * @returns {Object} Example: ({ a: 10, b: "text", c: 20, d: false }) -> { a: 10, c: 20 }
  */
 function filterNumericProperties(obj) {
-  // TODO: Implement function
+  const entries = Object.entries(obj).filter(([, value]) => isNumericValue(value));
+  return Object.fromEntries(entries);
 }
 
 module.exports = {
